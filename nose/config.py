@@ -497,8 +497,10 @@ class Config(object):
         parser.add_option(
             "-m", "--match", "--testmatch", action="store",
             dest="testMatch", metavar="REGEX",
-            help="Files, directories, function names, and class names "
-            "that match this regular expression are considered tests.  "
+            help="Replace the default discovery pattern. The regex is "
+            "applied separately to directory, file, class, and function "
+            "names, not to a full path. A narrow pattern can skip the "
+            "directory containing the tests.  "
             "Default: %s [NOSE_TESTMATCH]" % self.testMatchPat,
             default=self.testMatchPat)
         parser.add_option(
